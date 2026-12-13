@@ -159,11 +159,11 @@
   .face.back .tags span { color: #fff; border-color: rgba(255,255,255,.45); }
 
   /* cylinder carousel */
-  .carousel { position: relative; height: 270px; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
+  .carousel { position: relative; height: 300px; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
   .carousel.dragging { cursor: grabbing; }
   .ring { position: absolute; left: 50%; top: 18px; width: 0; height: 0; transform-style: preserve-3d; }
   .pcard {
-    position: absolute; top: 0; height: 220px; border-radius: 16px; padding: 18px;
+    position: absolute; top: 0; height: 250px; border-radius: 16px; padding: 18px;
     background: #fff; border: 1px solid var(--border); display: flex; flex-direction: column;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     box-shadow: 0 16px 30px -18px rgba(208,47,116,.6);
@@ -602,6 +602,7 @@
     [
       { name: 'pandas', cat: 'data', level: 3, c: '#b8396f', h: 128, w: 36, desc: 'cleaning, merging and reshaping messy tables into something useful.' },
       { name: 'web scraping', cat: 'data', level: 4, c: '#e86aa3', h: 140, w: 42, desc: 'pulling data off websites with requests, BeautifulSoup and a lot of patience.' },
+      { name: 'OpenCode', cat: 'tools', level: 2, c: '#7d2650', h: 124, w: 36, desc: 'an AI coding agent i like using. i built the SWE blog pipeline with it.' },
       { name: 'Git', cat: 'tools', level: 3, c: '#ffbcd6', h: 120, w: 30, light: true, tilt: true, desc: 'branches, commits and only occasionally panicking about merge conflicts.' },
       { deco: '🧸' },
     ],
@@ -785,11 +786,11 @@ document.querySelectorAll('.flip').forEach(f => {
   // ✏️ edit your projects here
   const PROJECTS = [
     { name: 'pdf2mscz', when: '2026', desc: 'turns pdf sheet music into editable musescore files. where music meets code.', tags: ['python', 'omr'] },
-    { name: 'CS 124 Project', when: 'fall 2026', desc: 'describe what it does in a sentence.', tags: ['java'] },
+    { name: 'Lock-In', when: 'fall 2026', desc: 'my CS 124 project. not your generic deadline app.', tags: ['java', 'cs 124'] },
     { name: 'this website', when: '2026', desc: 'a pink corner of the internet with petals, a skills bookshelf and a spinning carousel.', tags: ['html', 'canvas'] },
     { name: 'cold outreach bot', when: '2026', desc: 'automates personalized outreach drafts from a list of leads.', tags: ['automation'] },
-    { name: 'Project Name', when: '20XX', desc: 'a sentence about another thing you built.', tags: ['tag'] },
-    { name: 'Project Name', when: '20XX', desc: 'a sentence about another thing you built.', tags: ['tag'] },
+    { name: 'blog chair pipeline', when: '2026', desc: 'i\'m SWE\'s blog chair, so i built an AI system with OpenCode that posts submissions to our website automatically.', tags: ['ai', 'opencode'] },
+    { name: 'frat bro', when: '2026', desc: 'a roblox game i\'m currently building.', tags: ['roblox', 'luau'] },
   ];
   const car = document.getElementById('carousel'), ring = document.getElementById('ring');
   const N = PROJECTS.length, STEP = 360 / N;
