@@ -141,7 +141,7 @@
 
   /* 3D flip cards */
   .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-  .flip { perspective: 900px; height: 168px; outline: none; cursor: pointer; }
+  .flip { perspective: 900px; height: 232px; outline: none; cursor: pointer; }
   .flip-in { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
   .flip:hover .flip-in, .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateY(180deg); }
   .face {
@@ -153,8 +153,9 @@
   .face .title { font-weight: 600; font-size: 17px; margin-top: auto; }
   .face .sub { color: var(--pink); font-size: 13px; }
   .flip-hint { position: absolute; top: 12px; right: 14px; color: var(--pink); font-size: 14px; }
-  .face.back { transform: rotateY(180deg); background: linear-gradient(150deg, #ff7eb6, var(--pink-hot)); color: #fff; border-color: transparent; justify-content: space-between; }
-  .face.back p { margin: 0; font-size: 14px; }
+  .face.back { transform: rotateY(180deg); background: linear-gradient(150deg, #ff7eb6, var(--pink-hot)); color: #fff; border-color: transparent; gap: 8px; }
+  .face.back p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+  .face.back .when { color: rgba(255,255,255,.85); }
   .face.back .tags span { color: #fff; border-color: rgba(255,255,255,.45); }
 
   /* cylinder carousel */
@@ -362,16 +363,12 @@
     <p class="section-hint">hover (or tap) a card to flip it ↻</p>
     <div class="flips">
       <div class="flip" tabindex="0"><div class="flip-in">
-        <div class="face front"><span class="when">2026 — now</span><div class="title">Role Title</div><div class="sub">Company / Lab name</div><span class="flip-hint">↻</span></div>
-        <div class="face back"><p>one or two lines on what you built and the impact it had.</p><div class="tags"><span>python</span><span>react</span></div></div>
+        <div class="face front"><span class="when">2026 — now</span><div class="title">Student Researcher</div><div class="sub">UIUC</div><span class="flip-hint">↻</span></div>
+        <div class="face back"><span class="when">2026 — now</span><p>working with Colleen Lewis and Kazi Noshin on physicalities and manipulatives in computer science education.</p></div>
       </div></div>
       <div class="flip" tabindex="0"><div class="flip-in">
-        <div class="face front"><span class="when">2025</span><div class="title">Role Title</div><div class="sub">Company / Club name</div><span class="flip-hint">↻</span></div>
-        <div class="face back"><p>one or two lines on what you did there.</p><div class="tags"><span>java</span><span>sql</span></div></div>
-      </div></div>
-      <div class="flip" tabindex="0"><div class="flip-in">
-        <div class="face front"><span class="when">20XX — 20XX</span><div class="title">Student</div><div class="sub">University of Illinois Urbana-Champaign</div><span class="flip-hint">↻</span></div>
-        <div class="face back"><p>major, notable classes, clubs.</p></div>
+        <div class="face front"><span class="when">2026 — now</span><div class="title">Student</div><div class="sub">University of Illinois Urbana-Champaign</div><span class="flip-hint">↻</span></div>
+        <div class="face back"><span class="when">2026 — now</span><p><b>major:</b> computer science + learning sciences</p><p><b>classes:</b> CS 124, CS 128, CS 173, MATH 257, EPSY 202, CI 210</p><p><b>clubs:</b> Society of Women Engineers, Girls Next Door A Cappella</p></div>
       </div></div>
     </div>
   </section>
