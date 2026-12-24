@@ -84,14 +84,20 @@
   #home > * { max-width: min(540px, 46vw); }
   /* ---------- buttons the hamster ---------- */
   #home > .buttons { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(380px, 36%); max-width: none; margin-right: 2%; }
-  .buttons button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 40%; }
+  .buttons button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 40%; transform-origin: 50% 95%; transition: transform .5s cubic-bezier(.3,1.8,.5,1) .35s; }
   .buttons img { display: block; width: 100%; height: auto; transform-origin: 50% 95%; animation: breathe 4s ease-in-out infinite; }
   .buttons button:active img { animation: none; transform: scale(1.04, .94); }
   @keyframes breathe { 50% { transform: scale(1.012, 1.025); } }
-  .note { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 10px); width: min(320px, 100%); margin: 0; padding: 16px 20px; background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  .note { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 34px); width: min(320px, 100%); margin: 0; padding: 16px 20px; background: #fff; border: 1px solid var(--border); border-radius: 18px;
     font-size: 14.5px; line-height: 1.55; text-align: center; box-shadow: 0 14px 34px -14px rgba(208,47,116,.4);
     opacity: 0; visibility: hidden; transform: translate(-50%, 10px); transition: opacity .3s, transform .3s, visibility .3s; }
   .note.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .seed { position: absolute; z-index: 1; top: 0; width: 15px; height: 24px; margin-left: -7px; pointer-events: none; opacity: 0;
+    background: repeating-linear-gradient(90deg, #4d4340 0 3px, #efe6da 3px 5px); border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%; }
+  .seed.bite { animation: bite .45s ease-in; }
+  .seed.rain { animation: rain 1.5s ease-in both; }
+  @keyframes bite { from { opacity: 1; transform: translateY(-50px) rotate(-30deg); } 85% { opacity: 1; } to { opacity: 0; transform: translateY(150px) scale(.5); } }
+  @keyframes rain { 0% { opacity: 0; transform: translateY(-120px); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(330px) rotate(300deg); } }
   /* ---------- gallery ---------- */
   .gallery { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 48px 28px; padding: 20px 12px; }
   /* polaroids: click (or Enter) to flip over and read the caption on the back */
@@ -222,6 +228,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .doodle, .buttons img { animation: none; }
+    .seed { display: none; }
     .view.reveal > * { opacity: 1; transform: none; transition: none; }
   }
 
@@ -412,10 +419,10 @@
       <a href="mailto:durairajdiksha@gmail.com" aria-label="email me"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6.200L2 6.600V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.200z"/></svg></a>
       <a href="https://github.com/dikshadurairaj" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     </div>
-    <!-- easter egg: click the hamster -->
+    <!-- easter egg: click the hamster 5 times -->
     <div class="buttons">
       <p class="note" id="note" role="status"></p>
-      <button type="button" id="hamster" aria-label="pet the hamster"><img src="photos/buttons.svg" width="262" height="235" alt=""></button>
+      <button type="button" id="hamster" aria-label="feed the hamster"><img src="photos/buttons.svg" width="262" height="235" alt=""></button>
     </div>
   </section>
 
@@ -982,12 +989,29 @@ document.querySelectorAll('.polaroid').forEach(f => {
     setTimeout(() => b.textContent = 'copy email', 2500);
   }));
 })();
-/* ================= easter egg: buttons ================= */
-document.getElementById('hamster').addEventListener('click', () => {
-  const note = document.getElementById('note');
-  note.textContent = "if you're wondering why there's a hamster drawing here, it's an homage to my late hamster, buttons (aka mr. fat) ♡";
-  note.classList.toggle('show');
-});
+/* ================= easter egg: feed buttons until he is mr. fat ================= */
+(() => {
+  const FULL = 5, pet = document.getElementById('hamster'), note = document.getElementById('note');
+  let fed = 0;
+  function seed(x, delay, cls) {
+    const el = document.createElement('i');
+    el.className = 'seed ' + cls; el.style.left = x + '%'; el.style.animationDelay = delay + 's';
+    el.addEventListener('animationend', () => el.remove());
+    pet.parentNode.appendChild(el);
+  }
+  pet.addEventListener('click', () => {
+    if (fed === FULL) { fed = 0; note.classList.remove('show'); }     // one more click starts over
+    else {
+      fed++; seed(50, 0, 'bite');
+      if (fed === FULL) {
+        for (let i = 0; i < 16; i++) seed(Math.random() * 100, .4 + Math.random() * .9, 'rain');
+        note.textContent = "you found the secret! this is buttons, aka mr. fat. he's here as an homage to my late hamster ♡";
+        setTimeout(() => { if (fed === FULL) note.classList.add('show'); }, 700);
+      }
+    }
+    pet.style.transform = `scale(${1 + fed * .05}, ${1 + fed * .015})`;
+  });
+})();
 </script>
 </body>
 </html>
