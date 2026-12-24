@@ -992,7 +992,7 @@ document.querySelectorAll('.polaroid').forEach(f => {
 /* ================= easter egg: feed buttons until he is mr. fat ================= */
 (() => {
   const FULL = 5, pet = document.getElementById('hamster'), note = document.getElementById('note');
-  let fed = 0;
+  let fed = 0, fullAt = 0;
   function seed(x, delay, cls) {
     const el = document.createElement('i');
     el.className = 'seed ' + cls; el.style.left = x + '%'; el.style.animationDelay = delay + 's';
@@ -1000,10 +1000,12 @@ document.querySelectorAll('.polaroid').forEach(f => {
     pet.parentNode.appendChild(el);
   }
   pet.addEventListener('click', () => {
+    if (fed === FULL && Date.now() - fullAt < 5000) return;           // fast clickers still get to read it
     if (fed === FULL) { fed = 0; note.classList.remove('show'); }     // one more click starts over
     else {
       fed++; seed(50, 0, 'bite');
       if (fed === FULL) {
+        fullAt = Date.now();
         for (let i = 0; i < 16; i++) seed(Math.random() * 100, .4 + Math.random() * .9, 'rain');
         note.textContent = "you found the secret! this is buttons, aka mr. fat. he's here as an homage to my late hamster ♡";
         setTimeout(() => { if (fed === FULL) note.classList.add('show'); }, 700);
