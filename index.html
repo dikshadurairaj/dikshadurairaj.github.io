@@ -36,7 +36,8 @@
 
   /* ---------- shape canvas ---------- */
   /* petals live only at the top, beside the intro; they scroll away with it */
-  #mesh { position: absolute; top: 0; right: 0; width: 50vw; height: 100vh; pointer-events: none; z-index: 0; }
+  #mesh { position: absolute; top: 0; right: 0; width: 50vw; height: 100vh; pointer-events: none; z-index: 0;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   body.intro-on #mesh { z-index: 6; }
 
   /* ---------- intro terminal ---------- */
@@ -75,17 +76,18 @@
   nav a { text-decoration: none; color: var(--muted); font-size: 13px; }
   nav a.active, nav a:hover { color: var(--pink); }
 
-  main { position: relative; z-index: 1; padding: 28px max(16px, 4vw) 60px; }
+  main { position: relative; z-index: 1; padding: 0 max(16px, 4vw); }
   /* sections alternate sides: home + projects on the left, experience + bookshelf on the right */
-  .view { max-width: 46vw; }
+  .view { max-width: 44vw; min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); display: flex; flex-direction: column; justify-content: center; }
+  .view > * { flex: none; }
   .view.side-r { margin-left: auto; }
   /* ---------- polaroid photos in the empty half of each section ---------- */
   .view { position: relative; }
-  .photo-slot { position: absolute; top: 0; bottom: 56px; width: 46vw; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .photo-slot { position: absolute; top: 0; bottom: 0; width: 48vw; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .view.side-r .photo-slot { right: 100%; }
   .view:not(.side-r) .photo-slot { left: 100%; }
   /* polaroids: click (or Enter) to flip over and read the caption on the back */
-  .polaroid { pointer-events: auto; position: relative; margin: 0; width: min(300px, 30vw); cursor: pointer; perspective: 1000px;
+  .polaroid { pointer-events: auto; position: relative; margin: 0; width: min(310px, 28vw, 46vh); cursor: pointer; perspective: 1000px;
     transform: rotate(var(--tilt, -3deg)); transition: transform .35s cubic-bezier(.3,1.5,.5,1); outline: none; }
   .polaroid:focus-visible { transform: rotate(0deg) scale(1.04); }
   @media (hover: hover) { .polaroid:hover { transform: rotate(0deg) scale(1.04); } }
@@ -110,18 +112,14 @@
     border: 2px dashed var(--border); border-radius: 2px; background: var(--bg); color: var(--muted); font: 12px "IBM Plex Mono", monospace; text-align: center; padding: 12px; }
   .polaroid.empty .ph b { font-size: 22px; color: var(--pink); font-weight: 400; }
   html { scroll-behavior: smooth; }
-  .view { scroll-margin-top: 70px; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--border); }
-  .view:last-of-type { border-bottom: 0; margin-bottom: 0; }
-  /* clip-path reveal: sections wipe open from the top as you scroll to them */
-  .view.reveal {
-    clip-path: inset(0 0 100% 0 round 18px); transform: translateY(40px);
-    transition: clip-path 1.1s cubic-bezier(.77,0,.18,1), transform 1.1s cubic-bezier(.2,.8,.2,1);
-  }
-  .view.reveal.in { clip-path: inset(-60px -60px -60px -60px round 0); transform: none; }
-  .view.reveal.done { clip-path: none; }
+  .view { scroll-margin-top: 54px; padding: 36px 0; }
+  /* sections drift in softly, one piece after another */
+  .view.reveal > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .view.reveal > :nth-child(3) { transition-delay: .08s; } .view.reveal > :nth-child(4) { transition-delay: .16s; } .view.reveal > :nth-child(n+5) { transition-delay: .24s; }
+  .view.reveal.in > * { opacity: 1; transform: none; }
 
   /* liquid cursor reveal */
-  .hero { position: relative; margin: 0 -12px 22px; padding: 12px; border-radius: 16px; }
+  .hero { position: relative; margin: 0 -12px 14px; padding: 12px; border-radius: 16px; }
   .hero h1 { margin: 0 0 4px; }
   .hero-sub { margin: 0; color: var(--muted); font-size: 14px; }
   /* little campus squirrel beside "student @ uiuc": tail flicks, hops on hover */
@@ -141,7 +139,7 @@
   }
   .hero-alt .hero-sub { color: #ffe0ee; }
 
-  .section-hint { color: var(--muted); font-size: 13px; margin: -8px 0 16px; font-family: "IBM Plex Mono", monospace; }
+  .section-hint { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
 
   /* 3D flip cards */
   .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
@@ -182,15 +180,55 @@
   .pcard.front { border-color: var(--pink); }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  h1 { font-weight: 400; font-size: 26px; margin: 0 0 18px; letter-spacing: -0.01em; }
+  h1 { font-weight: 400; font-size: 32px; line-height: 1.3; margin: 0 0 18px; letter-spacing: -0.02em; }
   h1 .wave { display: inline-block; white-space: nowrap; color: var(--pink-hot); margin-left: 4px; animation: wave 2.6s ease-in-out infinite; }
   @keyframes wave { 0%,50%,100% { transform: translateY(0); } 15% { transform: translateY(-4px) rotate(-4deg); } 30% { transform: translateY(0) rotate(3deg); } }
-  h2 { font-weight: 500; font-size: 20px; margin: 0 0 18px; }
+  h2 { font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
+  /* hand-drawn squiggle under every heading */
+  h2::after { content: ""; display: block; width: 84px; height: 10px; margin-top: 4px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 10'%3E%3Cpath d='M2 6C8 0 12 0 17 5S27 10 32 5 42 0 47 5 57 10 62 5 72 0 82 4' fill='none' stroke='%23ff8fbd' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
   p { margin: 0 0 18px; }
   ul.dash { list-style: none; padding: 0; margin: 0 0 22px; }
   ul.dash li { padding-left: 26px; position: relative; margin-bottom: 3px; }
   ul.dash li::before { content: "—"; position: absolute; left: 0; color: var(--pink); }
-  .foot { color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+  .foot { color: var(--muted); font-size: 12.5px; margin: 0 0 18px; }
+
+  /* ---------- contact links ---------- */
+  .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .links a, .links button { height: 38px; min-width: 38px; border-radius: 99px; border: 1.5px solid var(--pink); background: #fff; color: var(--pink-hot);
+    display: inline-flex; align-items: center; justify-content: center; font: 500 13px Inter, sans-serif; text-decoration: none; cursor: pointer; transition: transform .25s cubic-bezier(.3,1.6,.5,1), background .2s, color .2s; }
+  .links button { padding: 0 18px; min-width: 118px; background: var(--pink-hot); border-color: var(--pink-hot); color: #fff; }
+  .links a:hover, .links a:focus-visible { background: var(--pink-hot); color: #fff; transform: translateY(-3px) rotate(-4deg); }
+  .links button:hover, .links button:focus-visible { transform: translateY(-3px); }
+  .links svg { width: 18px; height: 18px; fill: currentColor; }
+  footer { position: relative; z-index: 1; text-align: center; padding: 36px 16px 52px; }
+  footer .doodle { position: static; width: 72px; height: 72px; }
+  footer h2 { margin: 6px 0 18px; } footer h2::after { margin-inline: auto; }
+  footer .links { justify-content: center; }
+
+  /* ---------- doodles: one ink colour, one line weight, same little faces ---------- */
+  .stage { position: relative; }
+  .doodle { position: absolute; z-index: 4; width: 78px; height: 78px; overflow: visible; pointer-events: auto; animation: bob 5s ease-in-out infinite; }
+  .doodle:nth-of-type(2n) { animation-delay: -2.2s; animation-duration: 6s; }
+  .doodle:hover { animation: jiggle .5s ease-in-out; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  @keyframes jiggle { 25% { transform: rotate(-14deg) scale(1.12); } 75% { transform: rotate(14deg) scale(1.12); } }
+  .d-a { left: -92px; top: 8px; } .d-b { right: -88px; top: 38%; } .d-c { left: -84px; bottom: 26px; }
+  .simba { position: relative; border: 0; background: none; padding: 0; cursor: pointer; pointer-events: auto; width: min(290px, 26vw, 42vh); font: inherit; color: inherit; }
+  .simba > svg { display: block; width: 100%; overflow: visible; }
+  .simba .wag { transform-origin: 168px 224px; animation: wag .9s ease-in-out infinite alternate; }
+  .simba:hover .wag { animation-duration: .22s; }
+  @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(11deg); } }
+  .simba .eyes { transform-origin: 120px 94px; animation: wink 4.6s infinite; }
+  @keyframes wink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  .bubble { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) scale(.6); opacity: 0; transition: .3s cubic-bezier(.3,1.6,.5,1);
+    background: #fff; border: 2px solid #8a2a5a; border-radius: 18px; padding: 6px 16px; font-size: 14px; color: #8a2a5a; white-space: nowrap; }
+  .bubble.show { opacity: 1; transform: translateX(-50%); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .doodle, .simba .wag, .simba .eyes { animation: none; }
+    .view.reveal > * { opacity: 1; transform: none; transition: none; }
+  }
 
   .item { padding: 16px 0; border-top: 1px solid var(--border); }
   .item:first-of-type { border-top: 0; padding-top: 0; }
@@ -253,7 +291,7 @@
   .sound-btn[aria-pressed="true"] { background: var(--pink-hot); color: #fff; border-color: var(--pink-hot); }
 
   .readout {
-    margin-top: 16px; min-height: 128px; padding: 16px 18px; border-radius: 10px;
+    margin-top: 14px; min-height: 122px; padding: 14px 18px; border-radius: 10px;
     background: #fff; border: 1px solid var(--border);
   }
   .ro-empty { color: var(--muted); font-size: 14px; }
@@ -271,10 +309,15 @@
   @media (max-width: 760px) {
     #mesh { width: 100vw; opacity: .22; }
     main { max-width: none; }
-    .view { max-width: none; }
+    .view { max-width: none; min-height: 0; padding: 40px 0; }
+    h1, h2 { font-size: 28px; }
     .view.side-r { margin-left: 0; }
-    .photo-slot { position: static; width: auto; margin: 4px 0 28px; }
-    .polaroid { width: min(240px, 70vw); }
+    /* photo comes after the section's content, so nav links land on the heading */
+    .photo-slot { position: static; order: 9; width: auto; margin: 44px 0 0; }
+    .polaroid { width: min(230px, 62vw); }
+    .doodle { width: 54px; height: 54px; }
+    .d-a { left: -46px; top: -14px; } .d-b { right: -44px; } .d-c { left: -42px; bottom: 6px; }
+    .simba { width: 170px; }
     #term { max-width: none; }
     #intro { font-size: 13px; }
     nav { gap: 14px; }
@@ -297,6 +340,9 @@
 <body>
 
 <canvas id="mesh"></canvas>
+
+<!-- ======= doodles (reuse with <svg class="doodle"><use href="#d-star"/></svg>) ======= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="d-star" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c3 0 6 14 9 16s17 2 18 5-11 11-12 14 4 16 1 18-13-6-16-6-13 8-16 6 2-15 1-18S4 30 5 27s15-3 18-5 6-16 9-16z" fill="#ffe3a8"/><g fill="#8a2a5a" stroke="none"><circle cx="27" cy="33" r="1.9"/><circle cx="37" cy="33" r="1.9"/></g><path d="M29.5 35.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="23" cy="36.5" r="2.2"/><circle cx="41" cy="36.5" r="2.2"/></g></g></symbol><symbol id="d-pencil" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(38 32 32)"><path d="M24 14h16v32l-8 13-8-13z" fill="#ff8fbd"/><path d="M24 46h16l-8 13z" fill="#ffe8d2"/><path d="M30 55l2 4 2-4z" fill="#8a2a5a"/><path d="M24 14V9q0-4 4-4h8q4 0 4 4v5z" fill="#ffd1e3"/><g fill="#8a2a5a" stroke="none"><circle cx="28" cy="28" r="1.9"/><circle cx="36" cy="28" r="1.9"/></g><path d="M29.5 30.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="24" cy="31.5" r="2.2"/><circle cx="40" cy="31.5" r="2.2"/></g></g></g></symbol><symbol id="d-blocks" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="34" width="25" height="24" rx="4" fill="#ffd1e3"/><rect x="33" y="34" width="25" height="24" rx="4" fill="#cfe8dc"/><rect x="19" y="8" width="26" height="25" rx="4" fill="#ffe3a8"/><g fill="#8a2a5a" stroke="none"><circle cx="27" cy="19" r="1.9"/><circle cx="37" cy="19" r="1.9"/></g><path d="M29.5 21.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="23" cy="22.5" r="2.2"/><circle cx="41" cy="22.5" r="2.2"/></g><path d="M13 46h9M17.500 41.500v9M41 42l9 9M50 42l-9 9" fill="none"/></g></symbol><symbol id="d-controller" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19h28c11 0 16 28 7 31-6 2-8-9-13-9H24c-5 0-7 11-13 9-9-3-4-31 7-31z" fill="#ffd1e3"/><path d="M17 25v9M12.500 29.500h9" fill="none"/><circle cx="47" cy="26" r="2.600" fill="#ff8fbd"/><circle cx="51" cy="32" r="2.600" fill="#fff"/><g fill="#8a2a5a" stroke="none"><circle cx="29" cy="29" r="1.9"/><circle cx="37" cy="29" r="1.9"/></g><path d="M30.5 31.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="25" cy="32.5" r="2.2"/><circle cx="41" cy="32.5" r="2.2"/></g></g></symbol><symbol id="d-cabin" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 20V10h7v16" fill="#ffd1e3"/><path d="M12 30v26h40V30z" fill="#fff"/><path d="M6 33L32 11l26 22z" fill="#ff8fbd"/><path d="M27 56V46q0-5 5-5t5 5v10z" fill="#f3c9a5"/><g fill="#8a2a5a" stroke="none"><circle cx="21" cy="42" r="1.900"/><circle cx="43" cy="42" r="1.900"/></g><path d="M32 29c-2-4-7-1-4 2l4 3 4-3c3-3-2-6-4-2z" fill="#fff" stroke-width="1.800"/><path d="M48 5q3-3 1-6" fill="none"/></g></symbol><symbol id="d-ramen" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 25L56 3M46 26L61 8" fill="none"/><path d="M10 31c0-12 10-13 13-7 3-7 13-7 15 0 5-5 15-3 16 7z" fill="#ffe3a8"/><circle cx="21" cy="26" r="6" fill="#fff"/><circle cx="21" cy="26" r="2.600" fill="#ffc36b" stroke="none"/><path d="M5 31h54c0 14-8 22-16 25H21C13 53 5 45 5 31z" fill="#ff8fbd"/><g fill="#8a2a5a" stroke="none"><circle cx="27" cy="40" r="1.9"/><circle cx="37" cy="40" r="1.9"/></g><path d="M29.5 42.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="23" cy="43.5" r="2.2"/><circle cx="41" cy="43.5" r="2.2"/></g></g></symbol><symbol id="d-mic" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(24 32 32)"><path d="M26 32h12l-3 27h-6z" fill="#ffd1e3"/><circle cx="32" cy="19" r="14" fill="#fff"/><path d="M20 27h24" fill="none"/><g fill="#8a2a5a" stroke="none"><circle cx="27" cy="16" r="1.9"/><circle cx="37" cy="16" r="1.9"/></g><path d="M29.5 18.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="23" cy="19.5" r="2.2"/><circle cx="41" cy="19.5" r="2.2"/></g></g><path d="M52 40v14M52 40l8-3v13" fill="none"/><ellipse cx="49.500" cy="54.500" rx="3" ry="2.300" fill="#8a2a5a"/><ellipse cx="57.500" cy="50.500" rx="3" ry="2.300" fill="#8a2a5a"/></g></symbol><symbol id="d-mail" viewBox="0 0 64 64" overflow="visible"><g stroke="#8a2a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="15" width="54" height="37" rx="6" fill="#fff"/><path d="M7 18l21 17q4 3 8 0l21-17" fill="#ffd1e3"/><g fill="#8a2a5a" stroke="none"><circle cx="27" cy="42" r="1.9"/><circle cx="37" cy="42" r="1.9"/></g><path d="M29.5 44.5q2.5 3 5 0" fill="none"/><g fill="#ff8fbd" stroke="none" opacity=".75"><circle cx="23" cy="45.5" r="2.2"/><circle cx="41" cy="45.5" r="2.2"/></g><path d="M50 10c-3-6-10-1-6 3l6 5 6-5c4-4-3-9-6-3z" fill="#ff8fbd"/></g></symbol></svg>
 
 <!-- ======= intro terminal ======= -->
 <div id="intro">
@@ -356,11 +402,23 @@
     <p>i'm also a musician ♪ i sing and play the <a href="#bookshelf">bass clarinet</a>, which is how i ended up writing code that reads sheet music.</p>
     <p>i learn by building, so i have a growing list of <a href="#projects">projects</a>. when i'm not coding, i'm looking for my next place to eat, exploring whatever city i'm in, binge watching a cringey show, or sleeping. always happy to talk &amp; build with others — <a href="mailto:durairajdiksha@gmail.com">say hi</a>.</p>
     <p class="foot" id="updated"></p>
+    <!-- contact links: the footer copies this row -->
+    <div class="links" id="links">
+      <button type="button" data-email="durairajdiksha@gmail.com">copy email</button>
+      <a href="mailto:durairajdiksha@gmail.com" aria-label="email me"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6.200L2 6.600V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.200z"/></svg></a>
+      <a href="https://github.com/dikshadurairaj" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+    <div class="photo-slot"><button type="button" class="simba" id="simba" aria-label="pet simba"><span class="bubble" id="bubble" role="status"></span><svg viewBox="30 24 184 234" aria-hidden="true"><g class="wag"><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="172" cy="220" r="14"/><circle cx="187" cy="210" r="13"/><circle cx="198" cy="196" r="12"/></g><g fill="#f3c9a5"><circle cx="172" cy="220" r="14"/><circle cx="187" cy="210" r="13"/><circle cx="198" cy="196" r="12"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="120" cy="185" r="46"/><circle cx="88" cy="204" r="25"/><circle cx="152" cy="204" r="25"/><circle cx="84" cy="176" r="20"/><circle cx="156" cy="176" r="20"/><circle cx="102" cy="226" r="22"/><circle cx="138" cy="226" r="22"/><circle cx="120" cy="226" r="22"/></g><g fill="#f3c9a5"><circle cx="120" cy="185" r="46"/><circle cx="88" cy="204" r="25"/><circle cx="152" cy="204" r="25"/><circle cx="84" cy="176" r="20"/><circle cx="156" cy="176" r="20"/><circle cx="102" cy="226" r="22"/><circle cx="138" cy="226" r="22"/><circle cx="120" cy="226" r="22"/></g></g><g fill="#fbe3cd" stroke="#8a2a5a" stroke-width="3.5"><ellipse cx="99" cy="243" rx="17" ry="10"/><ellipse cx="141" cy="243" rx="17" ry="10"/></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="120" cy="92" r="46"/><circle cx="90" cy="72" r="20"/><circle cx="150" cy="72" r="20"/><circle cx="120" cy="50" r="20"/><circle cx="102" cy="54" r="18"/><circle cx="138" cy="54" r="18"/><circle cx="86" cy="112" r="19"/><circle cx="154" cy="112" r="19"/><circle cx="120" cy="124" r="22"/><circle cx="102" cy="126" r="16"/><circle cx="138" cy="126" r="16"/></g><g fill="#f3c9a5"><circle cx="120" cy="92" r="46"/><circle cx="90" cy="72" r="20"/><circle cx="150" cy="72" r="20"/><circle cx="120" cy="50" r="20"/><circle cx="102" cy="54" r="18"/><circle cx="138" cy="54" r="18"/><circle cx="86" cy="112" r="19"/><circle cx="154" cy="112" r="19"/><circle cx="120" cy="124" r="22"/><circle cx="102" cy="126" r="16"/><circle cx="138" cy="126" r="16"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="70" cy="82" r="15"/><circle cx="62" cy="99" r="16"/><circle cx="60" cy="118" r="15"/></g><g fill="#dfa477"><circle cx="70" cy="82" r="15"/><circle cx="62" cy="99" r="16"/><circle cx="60" cy="118" r="15"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="170" cy="82" r="15"/><circle cx="178" cy="99" r="16"/><circle cx="180" cy="118" r="15"/></g><g fill="#dfa477"><circle cx="170" cy="82" r="15"/><circle cx="178" cy="99" r="16"/><circle cx="180" cy="118" r="15"/></g></g><g fill="none" stroke="#c98a5e" stroke-width="2.6" stroke-linecap="round"><path d="M108 50q6-8 12 0M128 58q6-7 11 1M95 66q5-7 10 0M96 186q6-7 11 0M130 196q6-7 11 0M112 212q6-7 11 0M84 204q5-6 9 0M148 180q5-6 9 0"/></g><ellipse cx="120" cy="117" rx="24" ry="19" fill="#fbe3cd"/>
+        <g class="eyes" fill="#3d1427"><circle cx="100" cy="94" r="6.5"/><circle cx="140" cy="94" r="6.5"/><g fill="#fff"><circle cx="102.500" cy="91.500" r="2.200"/><circle cx="142.500" cy="91.500" r="2.200"/></g></g>
+        <g fill="#ff8fbd" opacity=".7"><ellipse cx="87" cy="108" rx="8" ry="5"/><ellipse cx="153" cy="108" rx="8" ry="5"/></g>
+        <path d="M114 122q6 16 12 0z" fill="#ff8fbd" stroke="#8a2a5a" stroke-width="2.500" stroke-linejoin="round"/>
+        <path d="M108 118q6 7 12 0q6 7 12 0" fill="none" stroke="#8a2a5a" stroke-width="3" stroke-linecap="round"/><ellipse cx="120" cy="109" rx="8" ry="6" fill="#3d1427"/>
+        <g fill="#ff8fbd" stroke="#8a2a5a" stroke-width="3" stroke-linejoin="round"><path d="M120 153c-9-12-27-14-27-3s16 14 27 5zM120 153c9-12 27-14 27-3s-16 14-27 5z"/><circle cx="120" cy="153" r="6" fill="#ffd1e3"/></g></svg></button></div>
   </section>
 
   <!-- EXPERIENCE -->
   <section class="view side-r" id="experience">
-    <div class="photo-slot"><figure class="polaroid" style="--tilt:-3deg;--pos:center 30%" tabindex="0" role="button" aria-label="flip photo: simba">
+    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:-3deg;--pos:center 30%" tabindex="0" role="button" aria-label="flip photo: simba">
       <div class="pol-in">
         <div class="pol-face pol-front">
           <img src="photos/experience.jpg" alt="me and my dog simba in the car" onerror="this.closest('.polaroid').classList.add('empty')">
@@ -369,7 +427,7 @@
         </div>
         <div class="pol-face pol-back"><h3>simba</h3><p>my dog. always in the passenger seat, always looking out the window instead of at the camera.</p></div>
       </div>
-    </figure></div>
+    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-star"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-pencil"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-blocks"/></svg></div></div>
     <h2>experience</h2>
     <p class="section-hint">hover (or tap) a card to flip it ↻</p>
     <div class="flips">
@@ -386,7 +444,7 @@
 
   <!-- PROJECTS -->
   <section class="view" id="projects">
-    <div class="photo-slot"><figure class="polaroid" style="--tilt:2.5deg;--pos:center top" tabindex="0" role="button" aria-label="flip photo: ben, adeline &amp; me">
+    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:2.5deg;--pos:center top" tabindex="0" role="button" aria-label="flip photo: ben, adeline &amp; me">
       <div class="pol-in">
         <div class="pol-face pol-front">
           <img src="photos/projects.jpg" alt="mirror selfie with my best friends ben and adeline" onerror="this.closest('.polaroid').classList.add('empty')">
@@ -395,15 +453,15 @@
         </div>
         <div class="pol-face pol-back"><h3>ben &amp; adeline</h3><p>my best friends. ben tried his best to match.</p></div>
       </div>
-    </figure></div>
+    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-cabin"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-controller"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-star"/></svg></div></div>
     <h2>projects</h2>
-    <p class="section-hint">drag (or swipe) to spin it · give it a fling · click a card to bring it front</p>
+    <p class="section-hint">drag (or swipe) to spin it, or pick a card to bring it closer</p>
     <div class="carousel" id="carousel"><div class="ring" id="ring"></div></div>
   </section>
 
   <!-- BOOKSHELF -->
   <section class="view side-r" id="bookshelf">
-    <div class="photo-slot"><figure class="polaroid" style="--tilt:-2deg;--pos:center 40%" tabindex="0" role="button" aria-label="flip photo: girls next door">
+    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:-2deg;--pos:center 40%" tabindex="0" role="button" aria-label="flip photo: girls next door">
       <div class="pol-in">
         <div class="pol-face pol-front">
           <img src="photos/bookshelf.jpg" alt="my a cappella group, girls next door, dressed as mimes" onerror="this.closest('.polaroid').classList.add('empty')">
@@ -412,9 +470,9 @@
         </div>
         <div class="pol-face pol-back"><h3>girls next door ♪</h3><p>my a cappella group. we usually make a lot more noise than this.</p></div>
       </div>
-    </figure></div>
+    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-mic"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-ramen"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-star"/></svg></div></div>
     <h2>bookshelf</h2>
-    <p style="color:var(--muted)">my skills, shelved. hover over a book (or tap it) to pull it out.
+    <p class="section-hint">my skills, shelved. hover over a book (or tap it) to pull it out.
       <button class="sound-btn" id="soundBtn" aria-pressed="false">♪ sound: off</button></p>
     <div class="bookcase" id="bookcase"></div>
     <div class="readout" id="readout" aria-live="polite">
@@ -422,6 +480,11 @@
     </div>
   </section>
 </main>
+
+<footer>
+  <svg class="doodle " aria-hidden="true"><use href="#d-mail"/></svg>
+  <h2>say hi!</h2>
+</footer>
 
 <script>
 /* ================= falling petals ================= */
@@ -879,17 +942,11 @@ document.querySelectorAll('.flip').forEach(f => {
   }
   window.addEventListener('scroll', spy, { passive: true }); spy();
 
-  // clip-path reveal (checked by scroll position, since a fully clipped section counts as "not visible")
+  // sections drift in once, the first time you reach them
   const pending = sections.slice(1);
-  pending.forEach(s => {
-    s.classList.add('reveal');
-    s.addEventListener('transitionend', e => { if (e.target === s && e.propertyName === 'clip-path') s.classList.add('done'); });
-  });
+  pending.forEach(s => s.classList.add('reveal'));
   function reveal() {
-    for (const s of pending) if (!s.classList.contains('in') && s.getBoundingClientRect().top < innerHeight * 0.85) {
-      s.classList.add('in');
-      setTimeout(() => s.classList.add('done'), 1300);     // fallback if transitionend never fires
-    }
+    for (const s of pending) if (s.getBoundingClientRect().top < innerHeight * 0.8) s.classList.add('in');
   }
   window.addEventListener('scroll', reveal, { passive: true }); window.addEventListener('resize', reveal); reveal();
   const d = new Date(document.lastModified);
@@ -902,6 +959,22 @@ document.querySelectorAll('.polaroid').forEach(f => {
   f.addEventListener('click', flip);
   f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
 });
+/* ================= contact links + petting simba ================= */
+(() => {
+  const row = document.getElementById('links').cloneNode(true); row.removeAttribute('id');
+  document.querySelector('footer').appendChild(row);
+  document.querySelectorAll('[data-email]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.email); b.textContent = 'copied ♡'; }
+    catch { b.textContent = b.dataset.email; }              // clipboard blocked: show it instead
+    setTimeout(() => b.textContent = 'copy email', 2500);
+  }));
+  const SAYS = ['woof!', 'got snacks?', 'more pets pls', '♡'], bubble = document.getElementById('bubble');
+  let n = 0, timer;
+  document.getElementById('simba').addEventListener('click', () => {
+    bubble.textContent = SAYS[n++ % SAYS.length]; bubble.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(() => bubble.classList.remove('show'), 1800);
+  });
+})();
 </script>
 </body>
 </html>
