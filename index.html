@@ -65,7 +65,7 @@
   header {
     position: sticky; top: 0; z-index: 3;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 14px max(16px, 4vw);
+    padding: 14px max(20px, calc(50% - 520px));
     border-bottom: 1px solid var(--border);
     background: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: blur(6px);
@@ -76,18 +76,16 @@
   nav a { text-decoration: none; color: var(--muted); font-size: 13px; }
   nav a.active, nav a:hover { color: var(--pink); }
 
-  main { position: relative; z-index: 1; padding: 0 max(16px, 4vw); }
-  /* sections alternate sides: home + projects on the left, experience + bookshelf on the right */
-  .view { max-width: 44vw; min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); display: flex; flex-direction: column; justify-content: center; }
+  main { position: relative; z-index: 1; padding: 0 max(20px, calc(50% - 520px)); }
+  /* every section fills one screen, all on the same centred column */
+  .view { min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); display: flex; flex-direction: column; justify-content: center; }
   .view > * { flex: none; }
-  .view.side-r { margin-left: auto; }
-  /* ---------- polaroid photos in the empty half of each section ---------- */
-  .view { position: relative; }
-  .photo-slot { position: absolute; top: 0; bottom: 0; width: 48vw; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-  .view.side-r .photo-slot { right: 100%; }
-  .view:not(.side-r) .photo-slot { left: 100%; }
+  #home { padding: 20px 0; }
+  #home > * { max-width: min(540px, 46vw); }
+  /* ---------- gallery ---------- */
+  .gallery { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 20px 12px; }
   /* polaroids: click (or Enter) to flip over and read the caption on the back */
-  .polaroid { pointer-events: auto; position: relative; margin: 0; width: min(310px, 28vw, 46vh); cursor: pointer; perspective: 1000px;
+  .polaroid { position: relative; flex: none; margin: 0; width: min(290px, 27vw, 48vh); cursor: pointer; perspective: 1000px;
     transform: rotate(var(--tilt, -3deg)); transition: transform .35s cubic-bezier(.3,1.5,.5,1); outline: none; }
   .polaroid:focus-visible { transform: rotate(0deg) scale(1.04); }
   @media (hover: hover) { .polaroid:hover { transform: rotate(0deg) scale(1.04); } }
@@ -112,7 +110,7 @@
     border: 2px dashed var(--border); border-radius: 2px; background: var(--bg); color: var(--muted); font: 12px "IBM Plex Mono", monospace; text-align: center; padding: 12px; }
   .polaroid.empty .ph b { font-size: 22px; color: var(--pink); font-weight: 400; }
   html { scroll-behavior: smooth; }
-  .view { scroll-margin-top: 54px; padding: 36px 0; }
+  .view { scroll-margin-top: 54px; padding: 32px 0; }
   /* sections drift in softly, one piece after another */
   .view.reveal > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
   .view.reveal > :nth-child(3) { transition-delay: .08s; } .view.reveal > :nth-child(4) { transition-delay: .16s; } .view.reveal > :nth-child(n+5) { transition-delay: .24s; }
@@ -139,31 +137,31 @@
   }
   .hero-alt .hero-sub { color: #ffe0ee; }
 
-  .section-hint { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .section-hint { color: var(--muted); font-size: 15px; margin: 0 0 30px; }
 
   /* 3D flip cards */
-  .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-  .flip { display: grid; perspective: 900px; min-height: 168px; outline: none; cursor: pointer; }
+  .flips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+  .flip { display: grid; perspective: 900px; min-height: min(300px, 40vh); outline: none; cursor: pointer; }
   .flip-in { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
   .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateY(180deg); }
   /* touch screens keep :hover after a tap, which would leave cards stuck flipped */
   @media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } }
   .face {
-    grid-area: 1 / 1; min-width: 0; position: relative; border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
+    grid-area: 1 / 1; min-width: 0; position: relative; border-radius: 18px; padding: 26px; display: flex; flex-direction: column;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     border: 1px solid var(--border); background: #fff; box-shadow: 0 10px 24px -16px rgba(208,47,116,.5);
   }
-  .face .when { color: var(--muted); font-size: 11.5px; font-family: "IBM Plex Mono", monospace; }
-  .face .title { font-weight: 600; font-size: 17px; margin-top: auto; }
-  .face .sub { color: var(--pink); font-size: 13px; }
-  .flip-hint { position: absolute; top: 12px; right: 14px; color: var(--pink); font-size: 14px; }
+  .face .when { color: var(--muted); font-size: 12.5px; font-family: "IBM Plex Mono", monospace; }
+  .face .title { font-weight: 500; font-size: 22px; letter-spacing: -.01em; margin-top: auto; }
+  .face .sub { color: var(--pink); font-size: 15px; }
+  .flip-hint { position: absolute; top: 22px; right: 26px; color: var(--pink); font-size: 16px; }
   .face.back { transform: rotateY(180deg); background: linear-gradient(150deg, #ff7eb6, var(--pink-hot)); color: #fff; border-color: transparent; gap: 8px; }
-  .face.back p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+  .face.back p { margin: 0; font-size: 15px; line-height: 1.55; }
   .face.back .when { color: rgba(255,255,255,.85); }
   .face.back .tags span { color: #fff; border-color: rgba(255,255,255,.45); }
 
   /* cylinder carousel */
-  .carousel { position: relative; height: 300px; margin: 0 -16px; overflow-x: clip; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
+  .carousel { position: relative; height: 300px; margin: 0 -20px; overflow-x: clip; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
   .carousel.dragging { cursor: grabbing; }
   .ring { position: absolute; left: 50%; top: 18px; width: 0; height: 0; transform-style: preserve-3d; }
   .pcard {
@@ -173,7 +171,7 @@
     box-shadow: 0 16px 30px -18px rgba(208,47,116,.6);
   }
   .pcard .pn { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--pink); }
-  .pcard .pt { font-weight: 600; font-size: 17px; margin: 4px 0 6px; }
+  .pcard .pt { font-weight: 600; font-size: 18px; margin: 4px 0 6px; }
   .pcard p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
   .pcard .tags { margin-top: auto; }
   .pcard .when { position: absolute; top: 18px; right: 18px; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
@@ -183,7 +181,7 @@
   h1 { font-weight: 400; font-size: 32px; line-height: 1.3; margin: 0 0 18px; letter-spacing: -0.02em; }
   h1 .wave { display: inline-block; white-space: nowrap; color: var(--pink-hot); margin-left: 4px; animation: wave 2.6s ease-in-out infinite; }
   @keyframes wave { 0%,50%,100% { transform: translateY(0); } 15% { transform: translateY(-4px) rotate(-4deg); } 30% { transform: translateY(0) rotate(3deg); } }
-  h2 { font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
+  h2 { font-weight: 400; font-size: 38px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
   /* hand-drawn squiggle under every heading */
   h2::after { content: ""; display: block; width: 84px; height: 10px; margin-top: 4px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 10'%3E%3Cpath d='M2 6C8 0 12 0 17 5S27 10 32 5 42 0 47 5 57 10 62 5 72 0 82 4' fill='none' stroke='%23ff8fbd' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
@@ -202,18 +200,15 @@
   .links button:hover, .links button:focus-visible { transform: translateY(-3px); }
   .links svg { width: 18px; height: 18px; fill: currentColor; }
   footer { position: relative; z-index: 1; text-align: center; padding: 36px 16px 52px; }
-  footer .doodle { position: static; width: 72px; height: 72px; }
+  footer .doodle { margin: 0; width: 72px; height: 72px; }
   footer h2 { margin: 6px 0 18px; } footer h2::after { margin-inline: auto; }
   footer .links { justify-content: center; }
 
   /* ---------- doodles: one ink colour, one line weight, same little faces ---------- */
-  .stage { position: relative; }
-  .doodle { position: absolute; z-index: 4; width: 78px; height: 78px; overflow: visible; pointer-events: auto; animation: bob 5s ease-in-out infinite; }
-  .doodle:nth-of-type(2n) { animation-delay: -2.2s; animation-duration: 6s; }
+  .doodle { display: inline-block; vertical-align: -10px; margin-left: 10px; width: 50px; height: 50px; overflow: visible; animation: bob 5s ease-in-out infinite; }
   .doodle:hover { animation: jiggle .5s ease-in-out; }
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
   @keyframes jiggle { 25% { transform: rotate(-14deg) scale(1.12); } 75% { transform: rotate(14deg) scale(1.12); } }
-  .d-a { left: -92px; top: 8px; } .d-b { right: -88px; top: 38%; } .d-c { left: -84px; bottom: 26px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .doodle { animation: none; }
@@ -236,7 +231,7 @@
     padding: 0 12px; box-shadow: inset 0 0 0 2px #f9d6e5, 0 14px 30px -18px rgba(160, 30, 90, .45);
   }
   .shelf-row {
-    display: flex; align-items: flex-end; gap: 3px; height: 172px; padding-top: 14px;
+    display: flex; align-items: flex-end; gap: 3px; height: 162px; padding-top: 14px;
     border-bottom: 12px solid #e7a3c1; position: relative;
     background: linear-gradient(#efb3cd, #f6c6da 30%);
   }
@@ -280,8 +275,9 @@
   .sound-btn:hover { border-color: var(--pink); }
   .sound-btn[aria-pressed="true"] { background: var(--pink-hot); color: #fff; border-color: var(--pink-hot); }
 
+  .shelf-wrap { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px; align-items: center; }
   .readout {
-    margin-top: 14px; min-height: 122px; padding: 14px 18px; border-radius: 10px;
+    min-height: 170px; padding: 24px; border-radius: 18px;
     background: #fff; border: 1px solid var(--border);
   }
   .ro-empty { color: var(--muted); font-size: 14px; }
@@ -296,17 +292,21 @@
   .readout .ro-in { animation: fade .3s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
+  @media (max-width: 900px) {
+    .shelf-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .readout { min-height: 128px; padding: 16px 18px; }
+  }
   @media (max-width: 760px) {
     #mesh { width: 100vw; opacity: .22; }
     main { max-width: none; }
-    .view { max-width: none; min-height: 0; padding: 40px 0; }
-    h1, h2 { font-size: 28px; }
-    .view.side-r { margin-left: 0; }
-    /* photo comes after the section's content, so nav links land on the heading */
-    .photo-slot { position: static; order: 9; width: auto; margin: 44px 0 0; }
-    .polaroid { width: min(230px, 62vw); }
-    .doodle { width: 54px; height: 54px; }
-    .d-a { left: -46px; top: -14px; } .d-b { right: -44px; } .d-c { left: -42px; bottom: 6px; }
+    #home > * { max-width: none; }
+    h1, h2 { font-size: 30px; }
+    .section-hint { margin-bottom: 22px; }
+    .flips { gap: 16px; } .flip { min-height: 176px; } .face { padding: 20px; }
+    /* photos become a strip you swipe through */
+    .gallery { justify-content: flex-start; gap: 26px; margin: 0 -20px; padding: 24px 32px 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .polaroid { width: min(270px, 68vw); scroll-snap-align: center; }
+    .doodle { width: 42px; height: 42px; }
     #term { max-width: none; }
     #intro { font-size: 13px; }
     nav { gap: 14px; }
@@ -316,13 +316,14 @@
   }
   /* small phones: slimmer books so every shelf fits */
   @media (max-width: 420px) {
+    header .brand { font-size: 12.5px; white-space: nowrap; }
+    nav { gap: 10px; } nav a { font-size: 11.5px; }
     .bk { width: calc(var(--w) * .86); }
     .shelf-row { gap: 2px; }
   }
   @media (max-width: 350px) {
-    header .brand { font-size: 13px; white-space: nowrap; }
-    nav { gap: 9px; }
-    nav a { font-size: 12px; }
+    header { padding-inline: 10px; } header .brand { font-size: 11.5px; }
+    nav { gap: 7px; } nav a { font-size: 10.5px; }
   }
 </style>
 </head>
@@ -351,6 +352,7 @@
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#bookshelf">Bookshelf</a>
+    <a href="#gallery">Gallery</a>
   </nav>
 </header>
 
@@ -400,18 +402,8 @@
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="view side-r" id="experience">
-    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:-3deg;--pos:center 30%" tabindex="0" role="button" aria-label="flip photo: simba">
-      <div class="pol-in">
-        <div class="pol-face pol-front">
-          <img src="photos/experience.jpg" alt="me and my dog simba in the car" onerror="this.closest('.polaroid').classList.add('empty')">
-          <div class="ph"><b>(˶ᵔ ᵕ ᵔ˶)📷</b>photo goes here<br>photos/experience.jpg</div>
-          <figcaption>simba <span>↻</span></figcaption>
-        </div>
-        <div class="pol-face pol-back"><h3>simba</h3><p>my dog. always in the passenger seat, always looking out the window instead of at the camera.</p></div>
-      </div>
-    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-star"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-pencil"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-blocks"/></svg></div></div>
-    <h2>experience</h2>
+  <section class="view" id="experience">
+    <h2>experience <svg class="doodle" aria-hidden="true"><use href="#d-pencil"/></svg></h2>
     <p class="section-hint">hover (or tap) a card to flip it ↻</p>
     <div class="flips">
       <div class="flip" tabindex="0"><div class="flip-in">
@@ -427,7 +419,40 @@
 
   <!-- PROJECTS -->
   <section class="view" id="projects">
-    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:2.5deg;--pos:center top" tabindex="0" role="button" aria-label="flip photo: ben, adeline &amp; me">
+    <h2>projects <svg class="doodle" aria-hidden="true"><use href="#d-controller"/></svg></h2>
+    <p class="section-hint">drag (or swipe) to spin it, or pick a card to bring it closer</p>
+    <div class="carousel" id="carousel"><div class="ring" id="ring"></div></div>
+  </section>
+
+  <!-- BOOKSHELF -->
+  <section class="view" id="bookshelf">
+    <h2>bookshelf <svg class="doodle" aria-hidden="true"><use href="#d-mic"/></svg></h2>
+    <p class="section-hint">my skills, shelved. hover over a book (or tap it) to pull it out.
+      <button class="sound-btn" id="soundBtn" aria-pressed="false">♪ sound: off</button></p>
+    <div class="shelf-wrap">
+    <div class="bookcase" id="bookcase"></div>
+    <div class="readout" id="readout" aria-live="polite">
+      <div class="ro-empty">← pick a book, any book</div>
+    </div>
+    </div>
+  </section>
+
+  <!-- GALLERY: add a photo by copying one <figure> -->
+  <section class="view" id="gallery">
+    <h2>gallery <svg class="doodle" aria-hidden="true"><use href="#d-star"/></svg></h2>
+    <p class="section-hint">my favorite people (and dog). <span class="on-hover">click</span><span class="on-touch">tap</span> a photo to flip it</p>
+    <div class="gallery">
+    <figure class="polaroid" style="--tilt:-3deg;--pos:center 30%" tabindex="0" role="button" aria-label="flip photo: simba">
+      <div class="pol-in">
+        <div class="pol-face pol-front">
+          <img src="photos/experience.jpg" alt="me and my dog simba in the car" onerror="this.closest('.polaroid').classList.add('empty')">
+          <div class="ph"><b>(˶ᵔ ᵕ ᵔ˶)📷</b>photo goes here<br>photos/experience.jpg</div>
+          <figcaption>simba <span>↻</span></figcaption>
+        </div>
+        <div class="pol-face pol-back"><h3>simba</h3><p>my dog. always in the passenger seat, always looking out the window instead of at the camera.</p></div>
+      </div>
+    </figure>
+    <figure class="polaroid" style="--tilt:2.5deg;--pos:center top" tabindex="0" role="button" aria-label="flip photo: ben, adeline &amp; me">
       <div class="pol-in">
         <div class="pol-face pol-front">
           <img src="photos/projects.jpg" alt="mirror selfie with my best friends ben and adeline" onerror="this.closest('.polaroid').classList.add('empty')">
@@ -436,15 +461,8 @@
         </div>
         <div class="pol-face pol-back"><h3>ben &amp; adeline</h3><p>my best friends. ben tried his best to match.</p></div>
       </div>
-    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-cabin"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-controller"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-star"/></svg></div></div>
-    <h2>projects</h2>
-    <p class="section-hint">drag (or swipe) to spin it, or pick a card to bring it closer</p>
-    <div class="carousel" id="carousel"><div class="ring" id="ring"></div></div>
-  </section>
-
-  <!-- BOOKSHELF -->
-  <section class="view side-r" id="bookshelf">
-    <div class="photo-slot"><div class="stage"><figure class="polaroid" style="--tilt:-2deg;--pos:center 40%" tabindex="0" role="button" aria-label="flip photo: girls next door">
+    </figure>
+    <figure class="polaroid" style="--tilt:-2deg;--pos:center 40%" tabindex="0" role="button" aria-label="flip photo: girls next door">
       <div class="pol-in">
         <div class="pol-face pol-front">
           <img src="photos/bookshelf.jpg" alt="my a cappella group, girls next door, dressed as mimes" onerror="this.closest('.polaroid').classList.add('empty')">
@@ -453,13 +471,7 @@
         </div>
         <div class="pol-face pol-back"><h3>girls next door ♪</h3><p>my a cappella group. we usually make a lot more noise than this.</p></div>
       </div>
-    </figure><svg class="doodle d-a" aria-hidden="true"><use href="#d-mic"/></svg><svg class="doodle d-b" aria-hidden="true"><use href="#d-ramen"/></svg><svg class="doodle d-c" aria-hidden="true"><use href="#d-star"/></svg></div></div>
-    <h2>bookshelf</h2>
-    <p class="section-hint">my skills, shelved. hover over a book (or tap it) to pull it out.
-      <button class="sound-btn" id="soundBtn" aria-pressed="false">♪ sound: off</button></p>
-    <div class="bookcase" id="bookcase"></div>
-    <div class="readout" id="readout" aria-live="polite">
-      <div class="ro-empty">← pick a book, any book</div>
+    </figure>
     </div>
   </section>
 </main>
@@ -861,10 +873,10 @@ document.querySelectorAll('.flip').forEach(f => {
   });
   let R = 0, W = 0;
   function layout() {
-    W = Math.min(210, car.clientWidth * .56);
+    W = Math.min(260, car.clientWidth * .6);
     R = (W / 2) / Math.tan(Math.PI / N) + 16;
     cards.forEach(c => { c.style.width = W + 'px'; c.style.left = -W / 2 + 'px'; c.style.height = 'auto'; });
-    const h = Math.max(220, ...cards.map(c => c.offsetHeight));   // every card as tall as the longest one
+    const h = Math.max(250, ...cards.map(c => c.offsetHeight));   // every card as tall as the longest one
     cards.forEach(c => c.style.height = h + 'px');
     car.style.height = h + 50 + 'px';
   }
