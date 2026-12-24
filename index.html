@@ -214,19 +214,9 @@
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
   @keyframes jiggle { 25% { transform: rotate(-14deg) scale(1.12); } 75% { transform: rotate(14deg) scale(1.12); } }
   .d-a { left: -92px; top: 8px; } .d-b { right: -88px; top: 38%; } .d-c { left: -84px; bottom: 26px; }
-  .simba { position: relative; border: 0; background: none; padding: 0; cursor: pointer; pointer-events: auto; width: min(290px, 26vw, 42vh); font: inherit; color: inherit; }
-  .simba > svg { display: block; width: 100%; overflow: visible; }
-  .simba .wag { transform-origin: 168px 224px; animation: wag .9s ease-in-out infinite alternate; }
-  .simba:hover .wag { animation-duration: .22s; }
-  @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(11deg); } }
-  .simba .eyes { transform-origin: 120px 94px; animation: wink 4.6s infinite; }
-  @keyframes wink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-  .bubble { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) scale(.6); opacity: 0; transition: .3s cubic-bezier(.3,1.6,.5,1);
-    background: #fff; border: 2px solid #8a2a5a; border-radius: 18px; padding: 6px 16px; font-size: 14px; color: #8a2a5a; white-space: nowrap; }
-  .bubble.show { opacity: 1; transform: translateX(-50%); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .doodle, .simba .wag, .simba .eyes { animation: none; }
+    .doodle { animation: none; }
     .view.reveal > * { opacity: 1; transform: none; transition: none; }
   }
 
@@ -317,7 +307,6 @@
     .polaroid { width: min(230px, 62vw); }
     .doodle { width: 54px; height: 54px; }
     .d-a { left: -46px; top: -14px; } .d-b { right: -44px; } .d-c { left: -42px; bottom: 6px; }
-    .simba { width: 170px; }
     #term { max-width: none; }
     #intro { font-size: 13px; }
     nav { gap: 14px; }
@@ -408,12 +397,6 @@
       <a href="mailto:durairajdiksha@gmail.com" aria-label="email me"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6.200L2 6.600V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.200z"/></svg></a>
       <a href="https://github.com/dikshadurairaj" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
     </div>
-    <div class="photo-slot"><button type="button" class="simba" id="simba" aria-label="pet simba"><span class="bubble" id="bubble" role="status"></span><svg viewBox="30 24 184 234" aria-hidden="true"><g class="wag"><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="172" cy="220" r="14"/><circle cx="187" cy="210" r="13"/><circle cx="198" cy="196" r="12"/></g><g fill="#f3c9a5"><circle cx="172" cy="220" r="14"/><circle cx="187" cy="210" r="13"/><circle cx="198" cy="196" r="12"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="120" cy="185" r="46"/><circle cx="88" cy="204" r="25"/><circle cx="152" cy="204" r="25"/><circle cx="84" cy="176" r="20"/><circle cx="156" cy="176" r="20"/><circle cx="102" cy="226" r="22"/><circle cx="138" cy="226" r="22"/><circle cx="120" cy="226" r="22"/></g><g fill="#f3c9a5"><circle cx="120" cy="185" r="46"/><circle cx="88" cy="204" r="25"/><circle cx="152" cy="204" r="25"/><circle cx="84" cy="176" r="20"/><circle cx="156" cy="176" r="20"/><circle cx="102" cy="226" r="22"/><circle cx="138" cy="226" r="22"/><circle cx="120" cy="226" r="22"/></g></g><g fill="#fbe3cd" stroke="#8a2a5a" stroke-width="3.5"><ellipse cx="99" cy="243" rx="17" ry="10"/><ellipse cx="141" cy="243" rx="17" ry="10"/></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="120" cy="92" r="46"/><circle cx="90" cy="72" r="20"/><circle cx="150" cy="72" r="20"/><circle cx="120" cy="50" r="20"/><circle cx="102" cy="54" r="18"/><circle cx="138" cy="54" r="18"/><circle cx="86" cy="112" r="19"/><circle cx="154" cy="112" r="19"/><circle cx="120" cy="124" r="22"/><circle cx="102" cy="126" r="16"/><circle cx="138" cy="126" r="16"/></g><g fill="#f3c9a5"><circle cx="120" cy="92" r="46"/><circle cx="90" cy="72" r="20"/><circle cx="150" cy="72" r="20"/><circle cx="120" cy="50" r="20"/><circle cx="102" cy="54" r="18"/><circle cx="138" cy="54" r="18"/><circle cx="86" cy="112" r="19"/><circle cx="154" cy="112" r="19"/><circle cx="120" cy="124" r="22"/><circle cx="102" cy="126" r="16"/><circle cx="138" cy="126" r="16"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="70" cy="82" r="15"/><circle cx="62" cy="99" r="16"/><circle cx="60" cy="118" r="15"/></g><g fill="#dfa477"><circle cx="70" cy="82" r="15"/><circle cx="62" cy="99" r="16"/><circle cx="60" cy="118" r="15"/></g></g><g><g fill="#8a2a5a" stroke="#8a2a5a" stroke-width="7"><circle cx="170" cy="82" r="15"/><circle cx="178" cy="99" r="16"/><circle cx="180" cy="118" r="15"/></g><g fill="#dfa477"><circle cx="170" cy="82" r="15"/><circle cx="178" cy="99" r="16"/><circle cx="180" cy="118" r="15"/></g></g><g fill="none" stroke="#c98a5e" stroke-width="2.6" stroke-linecap="round"><path d="M108 50q6-8 12 0M128 58q6-7 11 1M95 66q5-7 10 0M96 186q6-7 11 0M130 196q6-7 11 0M112 212q6-7 11 0M84 204q5-6 9 0M148 180q5-6 9 0"/></g><ellipse cx="120" cy="117" rx="24" ry="19" fill="#fbe3cd"/>
-        <g class="eyes" fill="#3d1427"><circle cx="100" cy="94" r="6.5"/><circle cx="140" cy="94" r="6.5"/><g fill="#fff"><circle cx="102.500" cy="91.500" r="2.200"/><circle cx="142.500" cy="91.500" r="2.200"/></g></g>
-        <g fill="#ff8fbd" opacity=".7"><ellipse cx="87" cy="108" rx="8" ry="5"/><ellipse cx="153" cy="108" rx="8" ry="5"/></g>
-        <path d="M114 122q6 16 12 0z" fill="#ff8fbd" stroke="#8a2a5a" stroke-width="2.500" stroke-linejoin="round"/>
-        <path d="M108 118q6 7 12 0q6 7 12 0" fill="none" stroke="#8a2a5a" stroke-width="3" stroke-linecap="round"/><ellipse cx="120" cy="109" rx="8" ry="6" fill="#3d1427"/>
-        <g fill="#ff8fbd" stroke="#8a2a5a" stroke-width="3" stroke-linejoin="round"><path d="M120 153c-9-12-27-14-27-3s16 14 27 5zM120 153c9-12 27-14 27-3s-16 14-27 5z"/><circle cx="120" cy="153" r="6" fill="#ffd1e3"/></g></svg></button></div>
   </section>
 
   <!-- EXPERIENCE -->
@@ -959,7 +942,7 @@ document.querySelectorAll('.polaroid').forEach(f => {
   f.addEventListener('click', flip);
   f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
 });
-/* ================= contact links + petting simba ================= */
+/* ================= contact links ================= */
 (() => {
   const row = document.getElementById('links').cloneNode(true); row.removeAttribute('id');
   document.querySelector('footer').appendChild(row);
@@ -968,12 +951,6 @@ document.querySelectorAll('.polaroid').forEach(f => {
     catch { b.textContent = b.dataset.email; }              // clipboard blocked: show it instead
     setTimeout(() => b.textContent = 'copy email', 2500);
   }));
-  const SAYS = ['woof!', 'got snacks?', 'more pets pls', '♡'], bubble = document.getElementById('bubble');
-  let n = 0, timer;
-  document.getElementById('simba').addEventListener('click', () => {
-    bubble.textContent = SAYS[n++ % SAYS.length]; bubble.classList.add('show');
-    clearTimeout(timer); timer = setTimeout(() => bubble.classList.remove('show'), 1800);
-  });
 })();
 </script>
 </body>
