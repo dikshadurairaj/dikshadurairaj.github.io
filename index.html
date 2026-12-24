@@ -80,10 +80,20 @@
   /* every section fills one screen, all on the same centred column */
   .view { min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); display: flex; flex-direction: column; justify-content: center; }
   .view > * { flex: none; }
-  #home { padding: 20px 0; }
+  #home { position: relative; padding: 20px 0; }
   #home > * { max-width: min(540px, 46vw); }
+  /* ---------- buttons the hamster ---------- */
+  #home > .buttons { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(380px, 36%); max-width: none; margin-right: 2%; }
+  .buttons button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 40%; }
+  .buttons img { display: block; width: 100%; height: auto; transform-origin: 50% 95%; animation: breathe 4s ease-in-out infinite; }
+  .buttons button:active img { animation: none; transform: scale(1.04, .94); }
+  @keyframes breathe { 50% { transform: scale(1.012, 1.025); } }
+  .note { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 10px); width: min(320px, 100%); margin: 0; padding: 16px 20px; background: #fff; border: 1px solid var(--border); border-radius: 18px;
+    font-size: 14.5px; line-height: 1.55; text-align: center; box-shadow: 0 14px 34px -14px rgba(208,47,116,.4);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 10px); transition: opacity .3s, transform .3s, visibility .3s; }
+  .note.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   /* ---------- gallery ---------- */
-  .gallery { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 20px 12px; }
+  .gallery { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 48px 28px; padding: 20px 12px; }
   /* polaroids: click (or Enter) to flip over and read the caption on the back */
   .polaroid { position: relative; flex: none; margin: 0; width: min(290px, 27vw, 48vh); cursor: pointer; perspective: 1000px;
     transform: rotate(var(--tilt, -3deg)); transition: transform .35s cubic-bezier(.3,1.5,.5,1); outline: none; }
@@ -211,7 +221,7 @@
   @keyframes jiggle { 25% { transform: rotate(-14deg) scale(1.12); } 75% { transform: rotate(14deg) scale(1.12); } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .doodle { animation: none; }
+    .doodle, .buttons img { animation: none; }
     .view.reveal > * { opacity: 1; transform: none; transition: none; }
   }
 
@@ -300,11 +310,14 @@
     #mesh { width: 100vw; opacity: .22; }
     main { max-width: none; }
     #home > * { max-width: none; }
+    #home > .buttons { position: relative; right: auto; top: auto; transform: none; width: min(230px, 64%); margin: 28px auto 0; }
+    .note { position: static; width: auto; margin: 0 -40px 14px; display: none; transform: none; }
+    .note.show { display: block; transform: none; animation: fade .3s ease; }
     h1, h2 { font-size: 30px; }
     .section-hint { margin-bottom: 22px; }
     .flips { gap: 16px; } .flip { min-height: 176px; } .face { padding: 20px; }
     /* photos become a strip you swipe through */
-    .gallery { justify-content: flex-start; gap: 26px; margin: 0 -20px; padding: 24px 32px 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gallery { flex-wrap: nowrap; justify-content: flex-start; gap: 26px; margin: 0 -20px; padding: 24px 32px 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .polaroid { width: min(270px, 68vw); scroll-snap-align: center; }
     .doodle { width: 42px; height: 42px; }
     #term { max-width: none; }
@@ -398,6 +411,11 @@
       <button type="button" data-email="durairajdiksha@gmail.com">copy email</button>
       <a href="mailto:durairajdiksha@gmail.com" aria-label="email me"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6.200L2 6.600V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.200z"/></svg></a>
       <a href="https://github.com/dikshadurairaj" target="_blank" rel="noopener" aria-label="github"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    </div>
+    <!-- easter egg: click the hamster -->
+    <div class="buttons">
+      <p class="note" id="note" role="status"></p>
+      <button type="button" id="hamster" aria-label="pet the hamster"><img src="photos/buttons.svg" width="262" height="235" alt=""></button>
     </div>
   </section>
 
@@ -964,6 +982,12 @@ document.querySelectorAll('.polaroid').forEach(f => {
     setTimeout(() => b.textContent = 'copy email', 2500);
   }));
 })();
+/* ================= easter egg: buttons ================= */
+document.getElementById('hamster').addEventListener('click', () => {
+  const note = document.getElementById('note');
+  note.textContent = "if you're wondering why there's a hamster drawing here, it's an homage to my late hamster, buttons (aka mr. fat) ♡";
+  note.classList.toggle('show');
+});
 </script>
 </body>
 </html>
