@@ -28,6 +28,7 @@
     font-size: 15px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
   a { color: var(--text); text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--pink); text-underline-offset: 3px; }
   a:hover { color: var(--pink); }
@@ -86,7 +87,8 @@
   /* polaroids: click (or Enter) to flip over and read the caption on the back */
   .polaroid { pointer-events: auto; position: relative; margin: 0; width: min(300px, 30vw); cursor: pointer; perspective: 1000px;
     transform: rotate(var(--tilt, -3deg)); transition: transform .35s cubic-bezier(.3,1.5,.5,1); outline: none; }
-  .polaroid:hover, .polaroid:focus-visible { transform: rotate(0deg) scale(1.04); }
+  .polaroid:focus-visible { transform: rotate(0deg) scale(1.04); }
+  @media (hover: hover) { .polaroid:hover { transform: rotate(0deg) scale(1.04); } }
   .polaroid::before { content: ""; position: absolute; z-index: 3; top: -12px; left: 50%; width: 86px; height: 24px; transform: translateX(-50%) rotate(-4deg);
     background: repeating-linear-gradient(45deg, rgba(255,143,189,.6) 0 6px, rgba(255,201,222,.6) 6px 12px); border-radius: 2px; }
   .pol-in { position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,1.4,.5,1); }
@@ -130,6 +132,8 @@
   @keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-7px) rotate(-6deg); } 100% { transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .squirrel .tail, .squirrel:hover { animation: none; } }
   .hero .hint { font-size: 11px; font-family: "IBM Plex Mono", monospace; color: var(--pink); margin-left: 8px; animation: blink 2s steps(1) infinite; }
+  .on-touch { display: none; }
+  @media (hover: none) { .on-hover { display: none; } .on-touch { display: inline; } }
   .hero-alt {
     position: absolute; inset: 0; padding: 12px; border-radius: 16px; pointer-events: none;
     background: radial-gradient(circle at 30% 20%, #ff6fae, var(--pink-hot) 70%); color: #fff;
@@ -141,11 +145,13 @@
 
   /* 3D flip cards */
   .flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-  .flip { perspective: 900px; height: 232px; outline: none; cursor: pointer; }
-  .flip-in { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
-  .flip:hover .flip-in, .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateY(180deg); }
+  .flip { display: grid; perspective: 900px; min-height: 168px; outline: none; cursor: pointer; }
+  .flip-in { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
+  .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateY(180deg); }
+  /* touch screens keep :hover after a tap, which would leave cards stuck flipped */
+  @media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } }
   .face {
-    position: absolute; inset: 0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
+    grid-area: 1 / 1; min-width: 0; position: relative; border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     border: 1px solid var(--border); background: #fff; box-shadow: 0 10px 24px -16px rgba(208,47,116,.5);
   }
@@ -159,7 +165,7 @@
   .face.back .tags span { color: #fff; border-color: rgba(255,255,255,.45); }
 
   /* cylinder carousel */
-  .carousel { position: relative; height: 300px; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
+  .carousel { position: relative; height: 300px; margin: 0 -16px; overflow-x: clip; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
   .carousel.dragging { cursor: grabbing; }
   .ring { position: absolute; left: 50%; top: 18px; width: 0; height: 0; transform-style: preserve-3d; }
   .pcard {
@@ -170,14 +176,14 @@
   }
   .pcard .pn { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--pink); }
   .pcard .pt { font-weight: 600; font-size: 17px; margin: 4px 0 6px; }
-  .pcard p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .pcard p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
   .pcard .tags { margin-top: auto; }
   .pcard .when { position: absolute; top: 18px; right: 18px; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
   .pcard.front { border-color: var(--pink); }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   h1 { font-weight: 400; font-size: 26px; margin: 0 0 18px; letter-spacing: -0.01em; }
-  h1 .wave { display: inline-block; color: var(--pink-hot); margin-left: 4px; animation: wave 2.6s ease-in-out infinite; }
+  h1 .wave { display: inline-block; white-space: nowrap; color: var(--pink-hot); margin-left: 4px; animation: wave 2.6s ease-in-out infinite; }
   @keyframes wave { 0%,50%,100% { transform: translateY(0); } 15% { transform: translateY(-4px) rotate(-4deg); } 30% { transform: translateY(0) rotate(3deg); } }
   h2 { font-weight: 500; font-size: 20px; margin: 0 0 18px; }
   p { margin: 0 0 18px; }
@@ -211,7 +217,7 @@
   .shelf-row:last-child::after { display: none; }
   .bk {
     --c: #e0508f; --h: 118px; --w: 34px;
-    width: var(--w); height: var(--h); flex: none; position: relative;
+    width: var(--w); height: var(--h); flex: 0 1 auto; min-width: 0; position: relative;
     border: 0; padding: 0; cursor: pointer; font: inherit;
     background: var(--c); border-radius: 3px 3px 1px 1px;
     box-shadow: inset 3px 0 0 rgba(255,255,255,.25), inset -4px 0 0 rgba(0,0,0,.12);
@@ -281,6 +287,11 @@
     .bk { width: calc(var(--w) * .86); }
     .shelf-row { gap: 2px; }
   }
+  @media (max-width: 350px) {
+    header .brand { font-size: 13px; white-space: nowrap; }
+    nav { gap: 9px; }
+    nav a { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -328,7 +339,7 @@
           <path d="M30.2 25 Q32.5 22.6 34.8 25 Z" fill="#6b4226"/>
           <ellipse cx="22" cy="36.4" rx="3" ry="1.3" fill="#c98a5e"/>
           <ellipse cx="29" cy="36.4" rx="3" ry="1.3" fill="#c98a5e"/>
-        </svg> · builder · musician <span class="hint">✦ hover me</span></p>
+        </svg> · builder · musician <span class="hint">✦ <span class="on-hover">hover</span><span class="on-touch">tap</span> me</span></p>
       </div>
       <div class="hero-alt" id="heroAlt" aria-hidden="true">
         <h1>psst… i also sing ♪</h1>
@@ -786,6 +797,7 @@ document.querySelectorAll('.flip').forEach(f => {
 (() => {
   // ✏️ edit your projects here
   const PROJECTS = [
+    { name: 'CabinsDirectUSA', when: '2026', desc: 'a directory where guests find a cabin and book directly with the owner, with no commission. still in the works.', tags: ['next.js', 'typescript'] },
     { name: 'pdf2mscz', when: '2026', desc: 'turns pdf sheet music into editable musescore files. where music meets code.', tags: ['python', 'omr'] },
     { name: 'Lock-In', when: 'fall 2026', desc: 'my CS 124 project. not your generic deadline app.', tags: ['java', 'cs 124'] },
     { name: 'this website', when: '2026', desc: 'a pink corner of the internet with petals, a skills bookshelf and a spinning carousel.', tags: ['html', 'canvas'] },
@@ -803,11 +815,14 @@ document.querySelectorAll('.flip').forEach(f => {
   });
   let R = 0, W = 0;
   function layout() {
-    W = Math.min(210, car.clientWidth * .46);
+    W = Math.min(210, car.clientWidth * .56);
     R = (W / 2) / Math.tan(Math.PI / N) + 16;
-    cards.forEach(c => { c.style.width = W + 'px'; c.style.left = -W / 2 + 'px'; });
+    cards.forEach(c => { c.style.width = W + 'px'; c.style.left = -W / 2 + 'px'; c.style.height = 'auto'; });
+    const h = Math.max(220, ...cards.map(c => c.offsetHeight));   // every card as tall as the longest one
+    cards.forEach(c => c.style.height = h + 'px');
+    car.style.height = h + 50 + 'px';
   }
-  addEventListener('resize', layout); layout();
+  addEventListener('resize', layout); layout(); document.fonts.ready.then(layout);
 
   let angle = 0, vel = 0, dragging = false, lastX = 0, startX = 0, downCard = null, snapTo = null, hover = false, idleAt = 0;
   car.addEventListener('pointerenter', () => hover = true);
