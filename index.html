@@ -157,17 +157,27 @@
 
   /* experience timeline */
   .timeline { list-style: none; margin: 8px 0 0; padding: 0; max-width: 760px; }
-  .timeline li { position: relative; display: grid; grid-template-columns: 110px 1fr; column-gap: 56px; padding-bottom: 44px; }
+  .timeline li { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 56px; padding-bottom: 32px; }
   .timeline li:last-child { padding-bottom: 0; }
   .timeline li::before { content: ""; position: absolute; left: 137px; top: 14px; bottom: -14px; width: 2px; background: #ffc9de; }
   .timeline li:last-child::before { display: none; }
-  .timeline li::after { content: "✿"; position: absolute; left: 138px; top: 13px; transform: translate(-50%, -50%); padding: 3px; font-size: 20px; line-height: 1; color: var(--pink); background: var(--bg); border-radius: 50%; transition: rotate .5s; }
-  .timeline li:hover::after { rotate: 72deg; }
+  .timeline li::after { content: "✿"; position: absolute; left: 138px; top: 13px; transform: translate(-50%, -50%); padding: 3px; font-size: 20px; line-height: 1; color: var(--pink); background: var(--bg); border-radius: 50%; transition: transform .5s; }
+  .timeline li:hover::after { transform: translate(-50%, -50%) rotate(72deg); }
   .timeline .when { color: var(--muted); font: 12.5px/26px "IBM Plex Mono", monospace; text-align: right; }
-  .timeline h3 { margin: 0; font-weight: 500; font-size: 20px; line-height: 26px; letter-spacing: -.01em; }
-  .timeline .sub { color: var(--pink); font-size: 14.5px; margin: 0 0 10px; }
-  .timeline p { margin: 0 0 6px; }
-  .timeline .tags { margin: 8px 0 12px; }
+  /* flip cards on the timeline: hover, tap or tab to one to turn it over */
+  .flip { display: grid; min-width: 0; perspective: 900px; outline: none; cursor: pointer; }
+  .flip-in { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.35,.5,1); }
+  .flip:focus-visible .flip-in, .flip.flipped .flip-in { transform: rotateX(180deg); }
+  /* touch screens keep :hover after a tap, which would leave cards stuck flipped */
+  @media (hover: hover) { .flip:hover .flip-in { transform: rotateX(180deg); } }
+  .face { grid-area: 1 / 1; min-width: 0; min-height: 132px; position: relative; border-radius: 18px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 10px 24px -16px rgba(208,47,116,.5); }
+  .face h3 { margin: 0; font-weight: 500; font-size: 20px; line-height: 26px; letter-spacing: -.01em; }
+  .face p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .face .sub { color: var(--pink); }
+  .face.front { padding-right: 96px; }
+  .face .doodle { position: absolute; right: 26px; top: calc(50% - 24px); width: 48px; height: 48px; margin: 0; }
+  .face.back { transform: rotateX(180deg); background: linear-gradient(150deg, #d9478a, var(--pink-hot)); color: #fff; border-color: transparent; gap: 4px; }
 
   /* cylinder carousel */
   .carousel { position: relative; height: 300px; margin: 0 -20px; overflow-x: clip; perspective: 1100px; cursor: grab; user-select: none; touch-action: pan-y; }
@@ -316,9 +326,10 @@
     .note.show { display: block; transform: none; animation: fade .3s ease; }
     h1, h2 { font-size: 30px; }
     .section-hint { margin-bottom: 22px; }
-    .timeline li { display: block; padding: 0 0 34px 34px; }
+    .timeline li { display: block; padding: 0 0 28px 34px; }
     .timeline li::before { left: 9px; } .timeline li::after { left: 10px; }
-    .timeline .when { text-align: left; }
+    .timeline .when { display: block; text-align: left; margin-bottom: 6px; }
+    .face { padding: 18px; } .face.front { padding-right: 76px; } .face .doodle { right: 18px; }
     /* photos become a strip you swipe through */
     .gallery { flex-wrap: nowrap; justify-content: flex-start; gap: 26px; margin: 0 -20px; padding: 24px 32px 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .polaroid { width: min(270px, 68vw); scroll-snap-align: center; }
@@ -430,25 +441,21 @@
   <!-- EXPERIENCE -->
   <section class="view" id="experience">
     <h2>experience <svg class="doodle" aria-hidden="true"><use href="#d-pencil"/></svg></h2>
-    <p class="section-hint">what i'm up to right now</p>
+    <p class="section-hint">what i'm up to right now. <span class="on-hover">hover over</span><span class="on-touch">tap</span> a card to flip it ↻</p>
     <ul class="timeline">
       <li>
         <span class="when">2026 — now</span>
-        <div>
-          <h3>Student Researcher</h3>
-          <p class="sub">UIUC</p>
-          <p>working with Colleen Lewis and Kazi Noshin on physicalities and manipulatives in computer science education.</p>
-        </div>
+        <div class="flip" tabindex="0"><div class="flip-in">
+          <div class="face front"><h3>Student Researcher</h3><p class="sub">UIUC</p><svg class="doodle" aria-hidden="true"><use href="#d-blocks"/></svg></div>
+          <div class="face back"><p>working with Colleen Lewis and Kazi Noshin on physicalities and manipulatives in computer science education.</p></div>
+        </div></div>
       </li>
       <li>
         <span class="when">2026 — now</span>
-        <div>
-          <h3>Student</h3>
-          <p class="sub">University of Illinois Urbana-Champaign</p>
-          <p>computer science + learning sciences</p>
-          <div class="tags"><span>CS 124</span><span>CS 128</span><span>CS 173</span><span>MATH 257</span><span>EPSY 202</span><span>CI 210</span></div>
-          <p>in Society of Women Engineers and Girls Next Door A Cappella</p>
-        </div>
+        <div class="flip" tabindex="0"><div class="flip-in">
+          <div class="face front"><h3>Student</h3><p class="sub">University of Illinois Urbana-Champaign</p><svg class="doodle" aria-hidden="true"><use href="#d-star"/></svg></div>
+          <div class="face back"><p><b>major:</b> computer science + learning sciences</p><p><b>classes:</b> CS 124, CS 128, CS 173, MATH 257, EPSY 202, CI 210</p><p><b>clubs:</b> Society of Women Engineers, Girls Next Door A Cappella</p></div>
+        </div></div>
       </li>
     </ul>
   </section>
@@ -935,6 +942,10 @@
   })(0);
 })();
 
+
+/* ================= timeline flip cards: hover and focus are CSS, taps need this ================= */
+document.querySelectorAll('.flip').forEach(f =>
+  f.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) f.classList.toggle('flipped'); }));
 
 /* ================= cylinder carousel with fling momentum ================= */
 (() => {
